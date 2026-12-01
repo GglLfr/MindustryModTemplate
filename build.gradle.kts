@@ -36,6 +36,7 @@ buildscript{
 
                 artifact("$path/[classifier].jar")
                 artifact("$path/$name(-[classifier]).jar")
+                artifact("$path/$name.jar")
                 metadataSources{artifact()}
             }
             content{
@@ -104,6 +105,7 @@ allprojects{
 
                 artifact("$path/[classifier].jar")
                 artifact("$path/$name(-[classifier]).jar")
+                artifact("$path/$name.jar")
                 metadataSources{artifact()}
             }
             content{
