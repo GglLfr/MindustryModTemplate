@@ -5,7 +5,7 @@ on:
   pull_request:
   release:
     types:
-      - created
+      - published
 
 permissions:
   contents: write
@@ -24,6 +24,8 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build mod artifact
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           chmod +x gradlew
           ./gradlew deploy
@@ -44,6 +46,6 @@ jobs:
           archive: false
       - name: Upload built mod artifact into release
         uses: softprops/action-gh-release@v3
-        if: github.event_name == 'release' && github.event.action == 'created'
+        if: github.event_name == 'release' && github.event.action == 'published'
         with:
           files: build/libs/${{ steps.artifact.outputs.name }}
